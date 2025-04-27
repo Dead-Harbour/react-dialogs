@@ -1,0 +1,5 @@
+@use '../../../dialog/fragments/styles/dialog.mixin' as dialog;
+
+.modal-header {
+    @include dialog.header;
+}

@@ -1,0 +1,14 @@
+@use '~styling' as styling;
+
+.content-manager#menus {
+    .menu-wrapper {
+        position: absolute;
+        padding: 10px;
+
+        .menu {
+            @include styling.rounded;
+
+            user-select: none;
+        }
+    }
+}

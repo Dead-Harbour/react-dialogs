@@ -1,0 +1,22 @@
+@use '~layout' as layout;
+@use '~styling' as styling;
+
+@mixin header {
+    @include layout.flex(true);
+    @include styling.rounded(10px, top);
+
+    padding: 5px 10px;
+}
+
+@mixin body {
+    @include layout.flex(false, true);
+
+    padding: 10px 20px;
+}
+
+@mixin footer {
+    @include layout.flex-between(true);
+    @include styling.rounded(10px, bottom);
+
+    padding: 5px 10px;
+}
