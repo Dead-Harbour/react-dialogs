@@ -1,9 +1,9 @@
-import { ComponentType } from 'react';
+import { ComponentType, memo } from 'react';
 import { ContentManager } from './ContentManager';
 
-export type IManagedContentProps = {
+export interface IManagedContentProps {
     id: string
-} & object;
+}
 
 export class ManagedContent<P extends IManagedContentProps> {
 
@@ -12,6 +12,8 @@ export class ManagedContent<P extends IManagedContentProps> {
     private readonly manager: ContentManager<P>;
 
     private readonly Content: ComponentType<P>;
+
+    private props?: P;
 
     hidden = false;
 
@@ -39,12 +41,27 @@ export class ManagedContent<P extends IManagedContentProps> {
         return this;
     }
 
-    getContent() {
-        return this.Content;
+    setProps(props: P) {
+        this.props = props;
+
+        return this;
+    }
+
+    addProps(props: Partial<P>) {
+        this.props = {
+            ...this.props,
+            ...props
+        } as P;
+
+        return this;
+    }
+
+    getProps() {
+        return this.props;
     }
 
     Render(props: P) {
-        return <this.Content {...props} />;
+        return memo(this.Content)(props);
     }
 
     constructor(manager: ContentManager<P>, id: string, content: ComponentType<P>) {

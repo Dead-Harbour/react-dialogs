@@ -1,4 +1,4 @@
-import { HTMLElementProps } from '@chrisofnormandy/confects/types';
+import { HTMLElementProps } from '@syren-dev-tech/confects/types';
 import { ContentManager } from 'lib/managed';
 import { MenuProps } from 'lib/menus';
 import { Context, createContext, useContext, useEffect, useRef } from 'react';

@@ -1,4 +1,4 @@
-import { HTML_DivProps } from '@chrisofnormandy/confects/types';
+import { HTML_DivProps } from '@syren-dev-tech/confects/types';
 
 export type OverlayProps = HTML_DivProps;
 

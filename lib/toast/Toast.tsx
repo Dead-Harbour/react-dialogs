@@ -1,7 +1,7 @@
 import './styles/toast.scss';
-import { getClassName } from '@chrisofnormandy/confects/helpers';
-import { Heading } from '@chrisofnormandy/confects/decorations';
-import { HTML_DivProps } from '@chrisofnormandy/confects/types';
+import { getClassName } from '@syren-dev-tech/confects/helpers';
+import { Heading } from '@syren-dev-tech/confects/decorations';
+import { HTML_DivProps } from '@syren-dev-tech/confects/types';
 import { IManagedContentProps } from 'lib/managed';
 import { ReactNode } from 'react';
 

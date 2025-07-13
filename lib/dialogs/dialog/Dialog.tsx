@@ -1,78 +1,54 @@
 import './styles/dialog.scss';
-import { DialogBody, DialogControl, DialogControlProps, DialogFooter, DialogHeader, useDialogs } from 'lib/dialogs';
-import { getClassName, makeDraggable } from '@chrisofnormandy/confects/helpers';
-import { Glyph } from '@chrisofnormandy/confects/buttons';
-import { Heading } from '@chrisofnormandy/confects/decorations';
-import { HTML_DivProps } from '@chrisofnormandy/confects/types';
+import { DialogBody, DialogBodyProps, DialogHeader, IDialogHeaderProps, useDialogs } from 'lib/dialogs';
+import { getClassName, makeDraggable } from '@syren-dev-tech/confects/helpers';
+import { HTML_DivProps } from '@syren-dev-tech/confects/types';
 import { IManagedContentProps } from 'lib/managed';
-import { MouseEvent, ReactNode } from 'react';
+import { ThemeProp, ThemeProps, themes } from '@syren-dev-tech/confetti/themes';
 
 export type IDialogProps = {
-    cancelButton?: DialogControlProps
-    closeButton?: DialogControlProps
-    heading?: ReactNode
     mobile?: boolean | 'header'
-    okButton?: DialogControlProps
-} & HTML_DivProps;
+    parts?: {
+        body?: DialogBodyProps
+        header?: IDialogHeaderProps
+    }
+} & HTML_DivProps
+    & ThemeProps
 
 export type DialogProps = IDialogProps & IManagedContentProps;
 
+const DEFAULT_THEME: ThemeProp = { background: { style: 'body' } };
+
 export function Dialog(
     {
-        cancelButton,
         children,
         className,
-        closeButton,
-        heading,
         mobile,
-        okButton,
+        parts,
+        theme = DEFAULT_THEME,
         ...props
     }: DialogProps
 ) {
     const dialogs = useDialogs();
+    const dialog = dialogs.get(props.id);
     const draggableProps = mobile && makeDraggable(props.id);
 
+    if (!dialog)
+        return null;
+
     return <div
-        className={getClassName('dialog f-body', className)}
+        className={getClassName('dialog', themes.getStyles(theme), className)}
         {...props}
-        {...(mobile !== 'header' && mobile && draggableProps || {})}
+        {...((mobile !== 'header' && mobile) && draggableProps)}
     >
         <DialogHeader
-            className={getClassName(!heading && 'no-heading')}
-            {...(mobile === 'header' && draggableProps || {})}
+            dialog={dialog}
+            {...parts?.header}
+        />
+
+        <DialogBody
+            {...parts?.body}
         >
-            <Heading>
-                {heading}
-            </Heading>
-
-            <span>
-                <Glyph
-                    icon={closeButton?.icon || 'x-lg'}
-                    onClick={(e) => {
-                        dialogs.close(props.id);
-                        if (closeButton?.onClick)
-                            closeButton.onClick(e as MouseEvent<HTMLButtonElement>);
-                    }}
-                />
-            </span>
-        </DialogHeader>
-
-        <DialogBody>
             {children}
         </DialogBody>
-
-        <DialogFooter>
-            <DialogControl
-                text='Cancel'
-                onClick={() => dialogs.close(props.id)}
-                {...cancelButton}
-            />
-
-            <DialogControl
-                text='OK'
-                onClick={() => dialogs.close(props.id)}
-                {...okButton}
-            />
-        </DialogFooter>
     </div>;
 }

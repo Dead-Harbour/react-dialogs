@@ -1,9 +1,9 @@
 import './styles/theme-selector.scss';
-import { Button, ButtonProps } from '@chrisofnormandy/confects/buttons';
-import { Icon } from '@chrisofnormandy/confects/decorations';
+import { Button, ButtonProps } from '@syren-dev-tech/confects/buttons';
+import { Icon } from '@syren-dev-tech/confects/decorations';
 import { MenuBuilder, MenuSummonButton, useMenus } from 'lib/menus';
-import { themes } from '@chrisofnormandy/confetti/themes';
-import { uniqueId } from '@chrisofnormandy/confects/helpers';
+import { themes } from '@syren-dev-tech/confetti/themes';
+import { uniqueId } from '@syren-dev-tech/confects/helpers';
 import { useEffect, useState } from 'react';
 
 export interface ThemeSelectorProps {

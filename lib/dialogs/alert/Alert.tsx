@@ -1,10 +1,10 @@
 import './styles/alert.scss';
-import { Button } from '@chrisofnormandy/confects/buttons';
-import { getClassName } from '@chrisofnormandy/confects/helpers';
-import { HTML_DivProps } from '@chrisofnormandy/confects/types';
+import { Button } from '@syren-dev-tech/confects/buttons';
+import { getClassName } from '@syren-dev-tech/confects/helpers';
+import { HTML_DivProps } from '@syren-dev-tech/confects/types';
 import { IManagedContentProps } from 'lib/managed';
 import { ReactNode } from 'react';
-import { ThemeProp, themes } from '@chrisofnormandy/confetti/themes';
+import { ThemeProp, themes } from '@syren-dev-tech/confetti/themes';
 import { useDialogs } from 'lib/dialogs';
 
 interface AlertThemeScheme {

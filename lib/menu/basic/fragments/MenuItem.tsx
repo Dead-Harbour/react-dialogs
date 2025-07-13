@@ -1,8 +1,8 @@
 import './styles/menu-item.scss';
-import { Button } from '@chrisofnormandy/confects/buttons';
-import { getClassName } from '@chrisofnormandy/confects/helpers';
-import { HTML_DivProps } from '@chrisofnormandy/confects/types';
-import { Icon } from '@chrisofnormandy/confects/decorations';
+import { Button } from '@syren-dev-tech/confects/buttons';
+import { getClassName } from '@syren-dev-tech/confects/helpers';
+import { HTML_DivProps } from '@syren-dev-tech/confects/types';
+import { Icon } from '@syren-dev-tech/confects/decorations';
 import { MenuContent } from 'lib/menus';
 
 interface extMenuItemProps {

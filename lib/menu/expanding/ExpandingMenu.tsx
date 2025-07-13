@@ -1,5 +1,5 @@
-import { HTML_DivProps } from '@chrisofnormandy/confects/types';
-import { IMenuProps, Menu, MenuBuilder, useMenus } from 'lib/menus';
+import { HTML_DivProps } from '@syren-dev-tech/confects/types';
+import { Menu, MenuBuilder, MenuProps, useMenus } from 'lib/menus';
 import { memo, useEffect, useRef, useState } from 'react';
 
 export type ExpandingMenuProps = {
@@ -34,20 +34,21 @@ export function ExpandingMenu(
             console.debug('Already open');
         else {
             builder.attach(ref.current);
+            const menuProps = builder.getProps();
 
-            menus
-                .add(builder.id, memo((p: IMenuProps) => <Menu
-                    {...builder.getProps()}
-                    place='bottom'
-                    {...p}
-                    wrapper={
-                        {
-                            onMouseEnter: () => isInMenu(true),
-                            onMouseLeave: () => isInMenu(false)
-                        }
+            const MenuMemo = (p: MenuProps) => <Menu
+                {...menuProps}
+                place='bottom'
+                {...p}
+                wrapper={
+                    {
+                        onMouseEnter: () => isInMenu(true),
+                        onMouseLeave: () => isInMenu(false)
                     }
-                />))
-                .open();
+                }
+            />;
+
+            menus.add(builder.id, memo(MenuMemo)).open();
         }
     };
 

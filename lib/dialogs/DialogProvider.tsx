@@ -1,4 +1,4 @@
-import { HTMLElementProps } from '@chrisofnormandy/confects/types';
+import { HTMLElementProps } from '@syren-dev-tech/confects/types';
 import { ContentManager } from 'lib/managed';
 import { DialogProps } from 'lib/dialogs';
 import { Context, createContext, useContext, useEffect, useRef } from 'react';
@@ -19,20 +19,17 @@ export function DialogProvider(
         DIALOG_MANAGER_CONTEXT = createContext(contentManager);
     }, []);
 
-    return <>
-        {
-            DIALOG_MANAGER_CONTEXT
-                ? <DIALOG_MANAGER_CONTEXT.Provider
-                    value={contentManager}
-                >
-                    {children}
-                </DIALOG_MANAGER_CONTEXT.Provider>
-                : children
-        }
+    if (!DIALOG_MANAGER_CONTEXT)
+        return children;
 
-        <contentManager.Render
-            {...{} as DialogType}
-        />
+    return <>
+        <DIALOG_MANAGER_CONTEXT.Provider
+            value={contentManager}
+        >
+            {children}
+        </DIALOG_MANAGER_CONTEXT.Provider>
+
+        <contentManager.Render />
     </>;
 }
 

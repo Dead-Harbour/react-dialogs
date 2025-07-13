@@ -1,4 +1,4 @@
-import { ButtonProps } from '@chrisofnormandy/confects/buttons';
+import { ButtonProps } from '@syren-dev-tech/confects/buttons';
 import { MenuBuilder } from './MenuBuilder';
 import { MouseEventHandler, ReactNode } from 'react';
 import { v4 } from 'uuid';
@@ -98,6 +98,7 @@ export class MenuContent {
 
     getProps(): ButtonProps {
         return {
+            disabled: this.disabledGetter && this.disabledGetter() || this.disabled,
             id: this.id,
             onClick: (e) => {
                 if (!this.onClick)
@@ -117,7 +118,6 @@ export class MenuContent {
                 if (this.closeOnContextMenu)
                     this.builder.manager.close(this.builder.id);
             },
-            disabled: this.disabledGetter && this.disabledGetter() || this.disabled,
             ...this.props
         };
     }

@@ -1,4 +1,4 @@
-import { HTMLElementProps } from '@chrisofnormandy/confects/types';
+import { HTMLElementProps } from '@syren-dev-tech/confects/types';
 import { ToastProps, ToastsManager } from 'lib/toasts';
 import { Context, createContext, useContext, useEffect, useRef } from 'react';
 

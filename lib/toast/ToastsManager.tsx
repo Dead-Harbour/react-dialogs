@@ -5,31 +5,30 @@ import { v4 } from 'uuid';
 
 export class ToastsManager extends ContentManager<ToastProps> {
     create(styleType: ToastStyle, message: ReactNode, heading?: ReactNode) {
-        this.add(
-            v4(),
-            memo((props) => <Toast
-                heading={heading}
-                styleType={styleType}
-                {...props}
-            >
-                {message}
-            </Toast>)
-        );
+        const ToastMemo = (props: ToastProps) => <Toast
+            heading={heading}
+            styleType={styleType}
+            {...props}
+        >
+            {message}
+        </Toast>;
+
+        return this.add(v4(), memo(ToastMemo));
     }
 
     info(message: ReactNode, heading?: ReactNode) {
-        this.create('info', message, heading);
+        return this.create('info', message, heading);
     }
 
     success(message: ReactNode, heading?: ReactNode) {
-        this.create('success', message, heading);
+        return this.create('success', message, heading);
     }
 
     warning(message: ReactNode, heading?: ReactNode) {
-        this.create('warning', message, heading);
+        return this.create('warning', message, heading);
     }
 
     error(message: ReactNode, heading?: ReactNode) {
-        this.create('error', message, heading);
+        return this.create('error', message, heading);
     }
 }

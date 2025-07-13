@@ -1,4 +1,4 @@
-import { HTMLElementProps } from '@chrisofnormandy/confects/types';
+import { HTMLElementProps } from '@syren-dev-tech/confects/types';
 import { ContentManager } from 'lib/managed';
 import { ModalProps } from 'lib/dialogs';
 import { Context, createContext, useContext, useEffect, useRef } from 'react';
@@ -19,20 +19,17 @@ export function ModalProvider(
         MODAL_MANAGER_CONTEXT = createContext(contentManager);
     }, []);
 
-    return <>
-        {
-            MODAL_MANAGER_CONTEXT
-                ? <MODAL_MANAGER_CONTEXT.Provider
-                    value={contentManager}
-                >
-                    {children}
-                </MODAL_MANAGER_CONTEXT.Provider>
-                : children
-        }
+    if (!MODAL_MANAGER_CONTEXT)
+        return children;
 
-        <contentManager.Render
-            {...{} as ModalType}
-        />
+    return <>
+        <MODAL_MANAGER_CONTEXT.Provider
+            value={contentManager}
+        >
+            {children}
+        </MODAL_MANAGER_CONTEXT.Provider>
+
+        <contentManager.Render />
     </>;
 }
 

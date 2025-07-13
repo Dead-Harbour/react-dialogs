@@ -1,6 +1,7 @@
 import { ComponentType, Dispatch, useEffect, useState } from 'react';
 import { IManagedContentProps, ManagedContent } from 'lib/managed';
-import { getClassName } from '@chrisofnormandy/confects/helpers';
+import { getClassName } from '@syren-dev-tech/confects/helpers';
+import { HTML_DivProps } from '@syren-dev-tech/confects/types';
 
 export class ContentManager<P extends IManagedContentProps> {
 
@@ -23,10 +24,6 @@ export class ContentManager<P extends IManagedContentProps> {
 
     get(id: string) {
         return this.content.get(id);
-    }
-
-    getContent() {
-        return Array.from(this.content.values()).map((content) => content.getContent());
     }
 
     add(id: string, content: ComponentType<P>) {
@@ -77,37 +74,28 @@ export class ContentManager<P extends IManagedContentProps> {
         return Array.from(this.content).filter(([, content]) => !content.hidden);
     }
 
-    Render(props?: P) {
-        const shown = this.getShown();
-
-        console.debug(this.id, ': Render', shown.length, 'items');
-
-        const [ready, setReady] = useState(false);
+    Render(props?: HTML_DivProps) {
+        const [shown, setShown] = useState(this.getShown());
 
         useEffect(() => {
-            this.updater = setReady;
+            this.updater = () => setShown(this.getShown());
 
             return () => {
                 this.updater = undefined;
             };
         }, []);
 
-        useEffect(() => {
-            if (!ready)
-                setReady(true);
-        }, [ready]);
-
         return <div
+            className={getClassName('content-manager', shown.length !== 0 && 'with-content')}
             id={this.id}
-            className={getClassName('content-manager', shown.length > 0 && 'with-content')}
+            {...props}
         >
             {
-                ready &&
                 shown.map(([id, content]) => {
                     return <content.Render
-                        {...props as P}
-                        id={id}
                         key={id}
+                        {...content.getProps() ?? {} as P}
+                        id={id}
                     />;
                 })
             }

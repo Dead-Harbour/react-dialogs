@@ -1,5 +1,5 @@
-import { Button, ButtonProps } from '@chrisofnormandy/confects/buttons';
-import { Icon } from '@chrisofnormandy/confects/decorations';
+import { Button, ButtonProps } from '@syren-dev-tech/confects/buttons';
+import { Icon } from '@syren-dev-tech/confects/decorations';
 import { ReactNode } from 'react';
 
 export type DialogControlProps = {

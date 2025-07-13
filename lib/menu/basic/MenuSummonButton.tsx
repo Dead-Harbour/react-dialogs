@@ -1,6 +1,6 @@
-import { Button, ButtonProps } from '@chrisofnormandy/confects/buttons';
+import { Button, ButtonProps } from '@syren-dev-tech/confects/buttons';
 import { memo } from 'react';
-import { Menu, MenuBuilder, useMenus } from 'lib/menus';
+import { Menu, MenuBuilder, MenuProps, useMenus } from 'lib/menus';
 
 interface extMenuSummonButtonProps {
     builder: MenuBuilder
@@ -25,13 +25,13 @@ export function MenuSummonButton(
 
             const menuProps = builder.getProps();
 
-            const menu = memo((p) => <Menu
+            const MenuMemo = (p: MenuProps) => <Menu
                 place={place}
                 {...menuProps}
                 {...p}
-            />);
+            />;
 
-            menus.add(menuProps.id, menu).open();
+            menus.add(menuProps.id, memo(MenuMemo)).open();
         }}
     />;
 }

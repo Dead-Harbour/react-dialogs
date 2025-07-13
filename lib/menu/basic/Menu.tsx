@@ -1,15 +1,17 @@
 import './styles/menu.scss';
-import { getClassName } from '@chrisofnormandy/confects/helpers';
-import { Heading } from '@chrisofnormandy/confects/decorations';
-import { HTML_DivProps } from '@chrisofnormandy/confects/types';
+import { getClassName } from '@syren-dev-tech/confects/helpers';
+import { Heading } from '@syren-dev-tech/confects/decorations';
+import { HTML_DivProps } from '@syren-dev-tech/confects/types';
 import { IManagedContentProps } from 'lib/managed';
 import { MenuContent, MenuItem } from 'lib/menus';
 import { ReactNode, useEffect, useRef } from 'react';
-import { themes } from '@chrisofnormandy/confetti/themes';
+import { themes } from '@syren-dev-tech/confetti/themes';
+
+export type MenuPlace = 'top' | 'bottom' | 'left' | 'right';
 
 export type IMenuProps = {
     heading?: ReactNode
-    place?: 'left' | 'top' | 'right' | 'bottom'
+    place?: MenuPlace
     position?: DOMRect
     wrapper?: HTML_DivProps
 } & IManagedContentProps
@@ -18,6 +20,36 @@ export type IMenuProps = {
 export type MenuProps = {
     menuContent: MenuContent[]
 } & IMenuProps
+
+function getPosition(elem: HTMLDivElement, place?: MenuPlace, position?: DOMRect) {
+    let pos = {
+        x: 0,
+        y: 0
+    };
+
+    if (position) {
+        pos = {
+            x: position.left,
+            y: position.top
+        };
+
+        if (place === 'bottom')
+            pos.y = position.bottom;
+        else if (place === 'right')
+            pos.x = position.right;
+    }
+
+    const bounds = elem.getBoundingClientRect();
+
+    if (place === 'top')
+        pos.y -= bounds.height;
+    else if (place === 'left')
+        pos.x -= bounds.width;
+
+    return pos;
+}
+
+const MENU_OFFSET = 10;
 
 export function Menu(
     {
@@ -38,37 +70,10 @@ export function Menu(
         if (!menuRef.current || !wrapperRef.current)
             return;
 
-        const pos = {
-            x: position?.left || 0,
-            y: position?.top || 0
-        };
+        const pos = getPosition(menuRef.current, place, position);
 
-        if (place) {
-            const bounds = menuRef.current.getBoundingClientRect();
-
-            switch (place) {
-                case 'bottom': {
-                    pos.y = position?.bottom || 0;
-                    break;
-                }
-                case 'top': {
-                    pos.y = (position?.top || 0) - bounds.height;
-                    break;
-                }
-                case 'left': {
-                    pos.x = (position?.left || 0) - bounds.width;
-                    break;
-                }
-                case 'right': {
-                    pos.x = position?.right || 0;
-                    break;
-                }
-                default: throw new Error('Unknown place: ' + place);
-            }
-        }
-
-        wrapperRef.current.style.left = `${pos.x - 10}px`;
-        wrapperRef.current.style.top = `${pos.y - 10}px`;
+        wrapperRef.current.style.left = `${pos.x - MENU_OFFSET}px`;
+        wrapperRef.current.style.top = `${pos.y - MENU_OFFSET}px`;
     }, [
         position,
         menuRef,

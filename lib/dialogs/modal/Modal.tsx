@@ -1,105 +1,92 @@
 import './styles/modal.scss';
-import { DialogControl, DialogControlProps, useModals } from 'lib/dialogs';
-import { getClassName, makeDraggable } from '@chrisofnormandy/confects/helpers';
-import { Glyph } from '@chrisofnormandy/confects/buttons';
-import { Heading } from '@chrisofnormandy/confects/decorations';
-import { HTML_FormProps } from '@chrisofnormandy/confects/types';
+import { getClassName, makeDraggable } from '@syren-dev-tech/confects/helpers';
+import { HTML_FormProps } from '@syren-dev-tech/confects/types';
 import { IManagedContentProps } from 'lib/managed';
-import { ModalBody } from './fragments/ModalBody';
-import { ModalFooter } from './fragments/ModalFooter';
-import { ModalHeader, ModalHeaderProps } from './fragments/ModalHeader';
-import { MouseEvent, ReactNode } from 'react';
-import { ThemeProps, themes } from '@chrisofnormandy/confetti/themes';
+import { IModalFooterProps, ModalFooter } from './fragments/ModalFooter';
+import { ModalHeader, IModalHeaderProps } from './fragments/ModalHeader';
+import { ModalMain, ModalMainProps } from './fragments/ModalMain';
+import { ThemeProp, ThemeProps, themes } from '@syren-dev-tech/confetti/themes';
+import { useActionState } from 'react';
+import { useModals } from 'lib/dialogs';
 
-type HeaderProps = {
-    heading?: ReactNode
-} & ModalHeaderProps;
-
-export type ModalProps = {
-    cancelButton?: DialogControlProps
-    closeButton?: DialogControlProps
+export type IModalProps = {
     mobile?: boolean | 'header'
-    okButton?: DialogControlProps
-    header?: HeaderProps
+    parts?: {
+        footer?: IModalFooterProps
+        header?: IModalHeaderProps
+        main?: ModalMainProps
+    }
+    onSubmitAction?: (formData: FormData) => Error | null | Promise<Error | null>
 } & HTML_FormProps
-    & IManagedContentProps
-    & ThemeProps;
+    & ThemeProps
+
+export type ModalProps = IModalProps & IManagedContentProps
+
+const DEFAULT_THEME: ThemeProp = { background: { style: 'body' } };
 
 export function Modal(
     {
-        cancelButton,
         children,
         className,
-        closeButton,
-        header,
-        theme,
+        theme = DEFAULT_THEME,
+        parts,
         mobile,
-        okButton,
+        onSubmitAction,
         ...props
     }: ModalProps
 ) {
 
     const modals = useModals();
+    const modal = modals.get(props.id);
     const draggableProps = mobile && makeDraggable(props.id);
 
-    const { heading, ...headerProps } = header || {};
+    const [
+        error,
+        submitAction,
+        isPending
+    ] = useActionState<Error | null, FormData>(
+        async (_previousState, formData) => {
+            if (!modal)
+                return new Error('Modal not found');
+
+            const err = await onSubmitAction?.(formData);
+            if (err)
+                return err;
+
+            modal.close();
+
+            return null;
+        }, null
+    );
+
+    if (!modal)
+        return null;
 
     return <form
-        className={getClassName('modal', className, themes.getStyles(theme || { background: { style: 'body' } }))}
+        className={getClassName('modal', themes.getStyles(theme), className)}
         {...props}
-        {...(mobile !== 'header' && mobile && draggableProps || {})}
+        {...((mobile !== 'header' && mobile) && draggableProps)}
+        action={submitAction}
+        onReset={() => modal?.close()}
     >
         <ModalHeader
-            {...headerProps}
+            modal={modal}
+            {...parts?.header}
+        />
+
+        <ModalMain
+            {...parts?.main}
         >
-            <Heading>
-                {heading}
-            </Heading>
+            {error && error.message}
 
-            <span>
-                <Glyph
-                    icon={closeButton?.icon || 'x-lg'}
-                    onClick={(e) => {
-                        modals.close(props.id);
-                        if (closeButton?.onClick)
-                            closeButton.onClick(e as MouseEvent<HTMLButtonElement>);
-                    }}
-                />
-            </span>
-        </ModalHeader>
-
-        <ModalBody>
             {children}
-        </ModalBody>
+        </ModalMain>
 
         <ModalFooter
+            modal={modal}
             theme={{ background: { style: 'secondary-compliment' } }}
-        >
-            <DialogControl
-                text='Cancel'
-                onClick={(() => modals.close(props.id))}
-                theme={{
-                    background: { style: 'secondary' },
-                    border: {
-                        mono: 2,
-                        style: 'secondary'
-                    }
-                }}
-                {...cancelButton}
-            />
-
-            <DialogControl
-                text='OK'
-                onClick={!okButton?.submit ? (() => modals.close(props.id)) : undefined}
-                theme={{
-                    background: { style: 'success' },
-                    border: {
-                        mono: 2,
-                        style: 'success'
-                    }
-                }}
-                {...okButton}
-            />
-        </ModalFooter>
+            {...parts?.footer}
+            disabled={isPending}
+        />
     </form>;
 }

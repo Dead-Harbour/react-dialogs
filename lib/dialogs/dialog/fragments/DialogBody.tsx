@@ -1,7 +1,7 @@
 import './styles/dialog-body.scss';
-import { getClassName } from '@chrisofnormandy/confects/helpers';
-import { HTML_DivProps } from '@chrisofnormandy/confects/types';
-import { ThemeProps, themes } from '@chrisofnormandy/confetti/themes';
+import { getClassName } from '@syren-dev-tech/confects/helpers';
+import { HTML_DivProps } from '@syren-dev-tech/confects/types';
+import { ThemeProps, themes } from '@syren-dev-tech/confetti/themes';
 
 export type DialogBodyProps = HTML_DivProps & ThemeProps;
 
@@ -14,7 +14,7 @@ export function DialogBody(
     }: DialogBodyProps
 ) {
     return <div
-        className={getClassName('dialog-body', className, themes.getStyles(theme))}
+        className={getClassName('dialog-body', themes.getStyles(theme), className)}
         {...props}
     >
         {children}
