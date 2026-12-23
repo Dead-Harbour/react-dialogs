@@ -1,5 +1,0 @@
-@use '../../../dialog/fragments/styles/dialog.mixin' as dialog;
-
-.modal-body {
-    @include dialog.body;
-}

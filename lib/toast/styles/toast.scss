@@ -1,13 +1,13 @@
 @use '~layout' as layout;
 
 .toast {
-    @include layout.flex(false, true);
+  @include layout.flex(false, true);
 
-    .toast-heading {
-        @include layout.flex(true);
-    }
+  .toast-heading {
+    @include layout.flex(true);
+  }
 
-    .toast-body {
-        @include layout.flex(true);
-    }
+  .toast-body {
+    @include layout.flex(true);
+  }
 }

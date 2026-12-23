@@ -1,53 +1,58 @@
-import { defineConfig, loadEnv, UserConfig } from 'vite';
-import { resolve } from 'path';
-import { viteConfigAliases } from '@syren-dev-tech/confetti/config';
-import react from '@vitejs/plugin-react';
-import tsconfigPaths from 'vite-tsconfig-paths';
+import { resolve } from 'node:path';
 
-export default ({ mode }: UserConfig) => {
-    process.env = mode && {
-        ...process.env,
-        ...loadEnv(mode, process.cwd())
-    } || process.env;
+import { viteConfigAliases } from '@dead-harbour/scss-rigging/config';
+import react from '@vitejs/plugin-react';
+import { defineConfig, loadEnv, type UserConfig } from 'vite';
+
+const config = ({ mode }: UserConfig) => {
+    process.env =
+        (mode && {
+            ...process.env,
+            ...loadEnv(mode, process.cwd())
+        }) ||
+        process.env;
 
     const { DEV } = process.env;
+    const USE_DEV = Boolean(DEV);
 
     return defineConfig({
         build: {
             copyPublicDir: false,
             emptyOutDir: false,
             lib: {
-                entry: [
-                    'dialogs',
-                    'managed',
-                    'menus',
-                    'overlays',
-                    'toasts'
-                ].map((exp) => resolve(`./lib/${exp}.ts`)),
+                entry: ['dialogs', 'menus', 'overlays', 'toasts'].map((exp) => resolve(`./lib/${exp}.ts`)).concat([resolve('./lib/managed.tsx')]),
                 formats: ['es'],
-                name: 'confects-dialogs'
+                name: 'react-elements'
             },
-            rollupOptions: {
-                external: ['react', 'react-dom'],
+            minify: !USE_DEV,
+            rolldownOptions: {
+                external: (id) => id.startsWith('@dead-harbour/') || ['react', 'react/jsx-runtime', 'react-dom', 'uuid'].includes(id),
                 output: {
                     globals: {
                         react: 'React'
+                    },
+                    minify: {
+                        compress: {
+                            dropConsole: USE_DEV,
+                            dropDebugger: USE_DEV
+                        }
                     }
                 }
             }
         },
-        esbuild: {
-            drop: !DEV && ['console', 'debugger'] || undefined,
-            legalComments: 'none'
+        css: {
+            lightningcss: {
+                errorRecovery: true
+            }
         },
-        plugins: [react(), tsconfigPaths()],
+        plugins: [react()],
         resolve: {
             alias: {
                 ...viteConfigAliases()
-            }
-        },
-        server: {
-            port: 3000
+            },
+            tsconfigPaths: true
         }
     });
 };
+
+export default config;

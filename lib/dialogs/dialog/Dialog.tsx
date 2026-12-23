@@ -1,54 +1,44 @@
-import './styles/dialog.scss';
-import { DialogBody, DialogBodyProps, DialogHeader, IDialogHeaderProps, useDialogs } from 'lib/dialogs';
-import { getClassName, makeDraggable } from '@syren-dev-tech/confects/helpers';
-import { HTML_DivProps } from '@syren-dev-tech/confects/types';
-import { IManagedContentProps } from 'lib/managed';
-import { ThemeProp, ThemeProps, themes } from '@syren-dev-tech/confetti/themes';
+import { useDialog, useDialogs } from '>dialogs/DialogProvider';
+import { Button } from '@dead-harbour/react-elements/buttons';
+import { Heading, Icon } from '@dead-harbour/react-elements/decorations';
+import type { HtmlElementProps } from '@dead-harbour/react-elements/types';
+import { getClassName } from '@dead-harbour/shipshape/props';
 
-export type IDialogProps = {
-    mobile?: boolean | 'header'
-    parts?: {
-        body?: DialogBodyProps
-        header?: IDialogHeaderProps
-    }
-} & HTML_DivProps
-    & ThemeProps
+export interface DialogProps extends HtmlElementProps<'div'> {}
 
-export type DialogProps = IDialogProps & IManagedContentProps;
-
-const DEFAULT_THEME: ThemeProp = { background: { style: 'body' } };
-
-export function Dialog(
-    {
-        children,
-        className,
-        mobile,
-        parts,
-        theme = DEFAULT_THEME,
-        ...props
-    }: DialogProps
-) {
+export function Dialog({ children, className, ...props }: Readonly<DialogProps>) {
+    const dialog = useDialog();
     const dialogs = useDialogs();
-    const dialog = dialogs.get(props.id);
-    const draggableProps = mobile && makeDraggable(props.id);
 
-    if (!dialog)
-        return null;
+    return (
+        <div className={getClassName('dialog', className)} {...props} id={dialog.id}>
+            <div {...dialog.header.props} className={getClassName('dialog-header', dialog.header.props.className, dialog.header.props.theme?.toClassName())}>
+                <Heading>{dialog.header.text}</Heading>
 
-    return <div
-        className={getClassName('dialog', themes.getStyles(theme), className)}
-        {...props}
-        {...((mobile !== 'header' && mobile) && draggableProps)}
-    >
-        <DialogHeader
-            dialog={dialog}
-            {...parts?.header}
-        />
+                <Button {...dialog.header.closeButton.props} onClick={() => dialogs.close(dialog)}>
+                    {dialog.header.closeButton.icon && <Icon icon={dialog.header.closeButton.icon} />}
 
-        <DialogBody
-            {...parts?.body}
-        >
-            {children}
-        </DialogBody>
-    </div>;
+                    <span>{dialog.header.closeButton.text}</span>
+                </Button>
+            </div>
+
+            <div {...dialog.body.props} className={getClassName('dialog-body', dialog.body.props.className, dialog.body.props.theme?.toClassName())}>
+                {children}
+            </div>
+
+            <div {...dialog.footer.props} className={getClassName('dialog-footer', dialog.footer.props.className, dialog.footer.props.theme?.toClassName())}>
+                <Button {...dialog.footer.closeButton.props} onClick={() => dialogs.close(dialog)}>
+                    {dialog.footer.closeButton.icon && <Icon icon={dialog.footer.closeButton.icon} />}
+
+                    <span>{dialog.footer.closeButton.text}</span>
+                </Button>
+
+                <Button {...dialog.footer.okayButton.props} onClick={() => dialogs.close(dialog)}>
+                    {dialog.footer.okayButton.icon && <Icon icon={dialog.footer.okayButton.icon} />}
+
+                    <span>{dialog.footer.okayButton.text}</span>
+                </Button>
+            </div>
+        </div>
+    );
 }

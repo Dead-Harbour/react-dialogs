@@ -1,77 +1,38 @@
-import './styles/confirmation.scss';
-import { Button } from '@syren-dev-tech/confects/buttons';
-import { getClassName } from '@syren-dev-tech/confects/helpers';
-import { HTML_DivProps } from '@syren-dev-tech/confects/types';
-import { IManagedContentProps } from 'lib/managed';
-import { ReactNode } from 'react';
-import { ThemeProp, themes } from '@syren-dev-tech/confetti/themes';
-import { useDialogs } from 'lib/dialogs';
+import { useDialog, useDialogs } from '>dialogs/DialogProvider';
+import { Button } from '@dead-harbour/react-elements/buttons';
+import { Heading, Icon } from '@dead-harbour/react-elements/decorations';
+import type { HtmlElementProps } from '@dead-harbour/react-elements/types';
+import { getClassName } from '@dead-harbour/shipshape/props';
 
-interface ConfirmationThemeScheme {
-    cancelButton?: ThemeProp
-    container?: ThemeProp
-    okButton?: ThemeProp
-}
+export interface ConfirmationProps extends HtmlElementProps<'div'> {}
 
-export type ConfirmationProps = {
-    message: ReactNode
-    onCancel: () => void
-    onConfirm: () => void
-    scheme?: ConfirmationThemeScheme
-} & HTML_DivProps
-    & IManagedContentProps
-
-export function Confirmation(
-    {
-        children,
-        className,
-        message,
-        onCancel,
-        onConfirm,
-        scheme,
-        ...props
-    }: ConfirmationProps
-) {
+export function Confirmation({ children, className, ...props }: Readonly<ConfirmationProps>) {
+    const dialog = useDialog();
     const dialogs = useDialogs();
 
-    return <div
-        className={getClassName('dialog confirmation', className, themes.getStyles(scheme?.container))}
-        {...props}
-    >
-        <div
-            className='confirmation-body'
-        >
-            <span
-                className='message'
-            >
-                {message}
-            </span>
+    return (
+        <div className={getClassName('dialog confirmation', className)} {...props} id={dialog.id}>
+            <div {...dialog.header.props} className={getClassName('dialog-header', dialog.header.props.className, dialog.header.props.theme?.toClassName())}>
+                <Heading>{dialog.header.text}</Heading>
+            </div>
 
-            {children}
+            <div {...dialog.body.props} className={getClassName('dialog-body', dialog.body.props.className, dialog.body.props.theme?.toClassName())}>
+                {children}
+            </div>
+
+            <div {...dialog.footer.props} className={getClassName('dialog-footer', dialog.footer.props.className, dialog.footer.props.theme?.toClassName())}>
+                <Button {...dialog.footer.closeButton.props} onClick={() => dialogs.close(dialog)}>
+                    {dialog.footer.closeButton.icon && <Icon icon={dialog.footer.closeButton.icon} />}
+
+                    <span>{dialog.footer.closeButton.text}</span>
+                </Button>
+
+                <Button {...dialog.footer.okayButton.props} onClick={() => dialogs.close(dialog)}>
+                    {dialog.footer.okayButton.icon && <Icon icon={dialog.footer.okayButton.icon} />}
+
+                    <span>{dialog.footer.okayButton.text}</span>
+                </Button>
+            </div>
         </div>
-
-        <div
-            className='confirmation-footer'
-        >
-            <Button
-                onClick={() => {
-                    onCancel();
-                    dialogs.close(props.id);
-                }}
-                theme={scheme?.cancelButton}
-            >
-                Cancel
-            </Button>
-
-            <Button
-                onClick={() => {
-                    onConfirm();
-                    dialogs.close(props.id);
-                }}
-                theme={scheme?.okButton}
-            >
-                OK
-            </Button>
-        </div>
-    </div>;
+    );
 }

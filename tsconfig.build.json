@@ -4,10 +4,7 @@
         "declaration": true,
         "declarationDir": "./dist",
         "outDir": "./dist",
-        "emitDeclarationOnly": true,
+        "emitDeclarationOnly": true
     },
-    "exclude": [
-        "src",
-        "public"
-    ]
+    "exclude": ["src", "public"]
 }

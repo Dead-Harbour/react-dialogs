@@ -1,67 +1,37 @@
 import './styles/theme-selector.scss';
-import { Button, ButtonProps } from '@syren-dev-tech/confects/buttons';
-import { Icon } from '@syren-dev-tech/confects/decorations';
-import { MenuBuilder, MenuSummonButton, useMenus } from 'lib/menus';
-import { themes } from '@syren-dev-tech/confetti/themes';
-import { uniqueId } from '@syren-dev-tech/confects/helpers';
-import { useEffect, useState } from 'react';
+import type { HtmlElementProps } from '@dead-harbour/react-elements/types';
+import { Button } from '@dead-harbour/react-elements/buttons';
+import { useState } from 'react';
 
-export interface ThemeSelectorProps {
-    themeSelectButton?: ButtonProps
-    schemeSelectButton?: ButtonProps
+export interface ThemeSelectorProps extends HtmlElementProps<'div'> {
+    onThemeChange?: (theme: string) => void;
+    onSchemeChange?: (scheme: 'light' | 'dark') => void;
 }
 
-export function ThemeSelector(
-    {
-        themeSelectButton,
-        schemeSelectButton
-    }: ThemeSelectorProps
-) {
+export function ThemeSelector({ onThemeChange, onSchemeChange, ...props }: ThemeSelectorProps) {
+    const [theme, setTheme] = useState('light');
+    const [colorScheme, setColorScheme] = useState<'light' | 'dark'>('light');
 
-    const menus = useMenus();
+    const handleThemeChange = (newTheme: string) => {
+        setTheme(newTheme);
+        onThemeChange?.(newTheme);
+    };
 
-    const [id] = useState(uniqueId('theme_selector_'));
-    const [theme, setTheme] = useState(themes.getTheme());
-    const [colorScheme, setColorScheme] = useState(themes.getColorScheme());
+    const handleSchemeToggle = () => {
+        const newScheme = colorScheme === 'dark' ? 'light' : 'dark';
+        setColorScheme(newScheme);
+        onSchemeChange?.(newScheme);
+    };
 
-    useEffect(() => {
-        themes.addListener(id, (t, c) => {
-            setTheme(t);
-            setColorScheme(c);
-        });
+    return (
+        <div className='theme-selector-wrapper' {...props}>
+            <Button onClick={() => handleThemeChange('light')}>
+                {theme}
+            </Button>
 
-        return () => {
-            themes.removeListener(id);
-        };
-    }, []);
-
-    const options = themes.getThemeList();
-
-    const menuBuilder = new MenuBuilder(menus, 'theme_selector');
-    options.forEach((option) => {
-        const opt = menuBuilder.addContent();
-        opt.setText(option)
-            .setOnClick(() => themes.setTheme(option));
-    });
-
-    return <div
-        className='theme-selector-wrapper'
-    >
-        <MenuSummonButton
-            place='bottom'
-            {...themeSelectButton}
-            builder={menuBuilder}
-        >
-            {theme}
-        </MenuSummonButton>
-
-        <Button
-            {...schemeSelectButton}
-            onClick={() => themes.setColorScheme(colorScheme === 'dark' && 'light' || 'dark')}
-        >
-            <Icon
-                icon={colorScheme === 'dark' && 'moon' || 'sun'}
-            />
-        </Button>
-    </div>;
+            <Button onClick={handleSchemeToggle}>
+                {colorScheme === 'dark' ? '🌙' : '☀️'}
+            </Button>
+        </div>
+    );
 }

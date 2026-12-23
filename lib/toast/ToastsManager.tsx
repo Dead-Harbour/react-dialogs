@@ -1,17 +1,17 @@
-import { ContentManager } from 'lib/managed';
-import { memo, ReactNode } from 'react';
-import { Toast, ToastProps, ToastStyle } from 'lib/toasts';
+import { ContentManager } from '>managed';
+import type { ToastProps, ToastStyle } from '>toasts';
+import { Toast } from '>toasts';
+import type { ReactNode } from 'react';
+import { memo } from 'react';
 import { v4 } from 'uuid';
 
 export class ToastsManager extends ContentManager<ToastProps> {
     create(styleType: ToastStyle, message: ReactNode, heading?: ReactNode) {
-        const ToastMemo = (props: ToastProps) => <Toast
-            heading={heading}
-            styleType={styleType}
-            {...props}
-        >
-            {message}
-        </Toast>;
+        const ToastMemo = (props: ToastProps) => (
+            <Toast heading={heading} styleType={styleType} {...props}>
+                {message}
+            </Toast>
+        );
 
         return this.add(v4(), memo(ToastMemo));
     }

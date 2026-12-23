@@ -1,0 +1,16 @@
+{
+    "compilerOptions": {
+        "paths": {
+            ">dialogs": ["./lib/dialogs"],
+            ">dialogs/*": ["./lib/dialogs/*"],
+            ">managed": ["./lib/managed"],
+            ">managed/*": ["./lib/managed/*"],
+            ">menus": ["./lib/menus"],
+            ">menus/*": ["./lib/menus/*"],
+            ">overlays": ["./lib/overlays"],
+            ">overlays/*": ["./lib/overlays/*"],
+            ">toasts": ["./lib/toasts"],
+            ">toasts/*": ["./lib/toasts/*"]
+        }
+    }
+}

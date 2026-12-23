@@ -1,9 +1,0 @@
-.content-manager#dialogs {
-    position: absolute;
-    top: 0;
-    left: 0;
-
-    &:not(.with-content) {
-        display: none;
-    }
-}

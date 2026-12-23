@@ -1,45 +1,42 @@
-import { HTMLElementProps } from '@syren-dev-tech/confects/types';
-import { ContentManager } from 'lib/managed';
-import { DialogProps } from 'lib/dialogs';
-import { Context, createContext, useContext, useEffect, useRef } from 'react';
-import './styles/dialog-provider.scss';
+import { DialogChildContext, DialogContext, type IDialogChildContext, type IDialogContext } from '>dialogs/DialogContext';
+import type { HtmlElementProps } from '@dead-harbour/react-elements/types';
+import { use, useMemo, useState } from 'react';
 
-type DialogType = DialogProps;
+export function DialogProvider({ children }: Readonly<HtmlElementProps<'div'>>) {
+    const [dialogs, setDialogs] = useState(() => new Map<string, IDialogChildContext>());
 
-let DIALOG_MANAGER_CONTEXT: Context<ContentManager<DialogType>> | undefined;
+    const context = useMemo<IDialogContext>(
+        () => ({
+            close: (dialog) =>
+                setDialogs((existing) => {
+                    const copy = new Map(existing);
+                    if (copy.delete(dialog.id)) return copy;
 
-export function DialogProvider(
-    {
-        children
-    }: HTMLElementProps
-) {
-    const contentManager = useRef(new ContentManager<DialogType>('dialogs')).current;
+                    return existing;
+                }),
+            list: () => Array.from(dialogs),
+            open: (dialog) => {
+                setDialogs((existing) => {
+                    const copy = new Map(existing);
+                    copy.set(dialog.id, dialog);
+                    return copy;
+                });
+            }
+        }),
+        [dialogs]
+    );
 
-    useEffect(() => {
-        DIALOG_MANAGER_CONTEXT = createContext(contentManager);
-    }, []);
-
-    if (!DIALOG_MANAGER_CONTEXT)
-        return children;
-
-    return <>
-        <DIALOG_MANAGER_CONTEXT.Provider
-            value={contentManager}
-        >
+    return (
+        <DialogContext value={context}>
             {children}
-        </DIALOG_MANAGER_CONTEXT.Provider>
-
-        <contentManager.Render />
-    </>;
+        </DialogContext>
+    );
 }
 
 export function useDialogs() {
-    if (!DIALOG_MANAGER_CONTEXT)
-        throw new Error('You must use DialogProvider to define the dialog manager context.');
+    return use(DialogContext);
+}
 
-    const contentManager = useContext(DIALOG_MANAGER_CONTEXT);
-    if (!contentManager)
-        throw new Error('Managed content must be used within a Provider');
-
-    return contentManager;
+export function useDialog() {
+    return use(DialogChildContext);
 }

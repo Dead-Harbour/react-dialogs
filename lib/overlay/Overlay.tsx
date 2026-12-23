@@ -1,9 +1,7 @@
-import { HTML_DivProps } from '@syren-dev-tech/confects/types';
+import type { HtmlElementProps } from '@dead-harbour/react-elements/types';
 
-export type OverlayProps = HTML_DivProps;
+export type OverlayProps = HtmlElementProps<'div'>;
 
 export function Overlay() {
-    return <div>
-        OVERLAY
-    </div>;
+    return <div>OVERLAY</div>;
 }
