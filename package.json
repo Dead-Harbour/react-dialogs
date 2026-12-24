@@ -3,7 +3,7 @@
     "description": "A collection of React / JSX components.",
     "keywords": [],
     "license": "MIT",
-    "name": "@syren-dev-tech/react-dialogs",
+    "name": "@dead-harbour/react-dialogs",
     "packageManager": "yarn@4.19.0",
     "type": "module",
     "version": "1.0.0",

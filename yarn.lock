@@ -71,6 +71,43 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@dead-harbour/react-dialogs@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "@dead-harbour/react-dialogs@workspace:."
+  dependencies:
+    "@dead-harbour/react-elements": "npm:^1.0.4"
+    "@dead-harbour/scss-rigging": "npm:^1.0.10"
+    "@dead-harbour/shipshape": "npm:^1.0.10"
+    "@stylistic/stylelint-config": "npm:^6.1.0"
+    "@stylistic/stylelint-plugin": "npm:^6.1.0"
+    "@types/node": "npm:^26.6.12"
+    "@types/react": "npm:^19.3.4"
+    "@types/react-dom": "npm:^19.3.0"
+    "@types/uuid": "npm:^11.0.0"
+    "@vitejs/plugin-react": "npm:^6.4.0"
+    knip: "npm:^6.58.0"
+    oxfmt: "npm:^0.84.0"
+    oxlint: "npm:^1.99.0"
+    oxlint-tsgolint: "npm:^7.1.2000"
+    postcss: "npm:^8.5.35"
+    react: "npm:^19.3.1"
+    react-dom: "npm:^19.3.1"
+    sass: "npm:^2.3.0"
+    stylelint: "npm:^18.3.0"
+    stylelint-config-standard: "npm:^41.1.0"
+    stylelint-config-standard-scss: "npm:^18.0.0"
+    stylelint-scss: "npm:^7.5.0"
+    tsc-alias: "npm:^1.9.12"
+    typescript: "npm:^7.1.2"
+    uuid: "npm:^14.0.3"
+    vite: "npm:^8.4.5"
+    vite-tsconfig-paths: "npm:^6.1.1"
+  peerDependencies:
+    react: ">=19"
+    react-dom: ">=19"
+  languageName: unknown
+  linkType: soft
+
 "@dead-harbour/react-elements@npm:^1.0.4":
   version: 1.0.4
   resolution: "@dead-harbour/react-elements@npm:1.0.4::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40dead-harbour%2Freact-elements%2F1.0.4%2Fb2d14f1ce33e0777631071a68edef4f2e05e0535"
@@ -1088,43 +1125,6 @@ __metadata:
   checksum: 10c0/0661297b127dd7e71ec393b52b754fee3bacbe0e8c129aa3183948a1d00ceabefec8b32d94745aab5756d8c9f06f501d258a3b9461155a4e6eb963d384d0b812
   languageName: node
   linkType: hard
-
-"@syren-dev-tech/react-dialogs@workspace:.":
-  version: 0.0.0-use.local
-  resolution: "@syren-dev-tech/react-dialogs@workspace:."
-  dependencies:
-    "@dead-harbour/react-elements": "npm:^1.0.4"
-    "@dead-harbour/scss-rigging": "npm:^1.0.10"
-    "@dead-harbour/shipshape": "npm:^1.0.10"
-    "@stylistic/stylelint-config": "npm:^6.1.0"
-    "@stylistic/stylelint-plugin": "npm:^6.1.0"
-    "@types/node": "npm:^26.6.12"
-    "@types/react": "npm:^19.3.4"
-    "@types/react-dom": "npm:^19.3.0"
-    "@types/uuid": "npm:^11.0.0"
-    "@vitejs/plugin-react": "npm:^6.4.0"
-    knip: "npm:^6.58.0"
-    oxfmt: "npm:^0.84.0"
-    oxlint: "npm:^1.99.0"
-    oxlint-tsgolint: "npm:^7.1.2000"
-    postcss: "npm:^8.5.35"
-    react: "npm:^19.3.1"
-    react-dom: "npm:^19.3.1"
-    sass: "npm:^2.3.0"
-    stylelint: "npm:^18.3.0"
-    stylelint-config-standard: "npm:^41.1.0"
-    stylelint-config-standard-scss: "npm:^18.0.0"
-    stylelint-scss: "npm:^7.5.0"
-    tsc-alias: "npm:^1.9.12"
-    typescript: "npm:^7.1.2"
-    uuid: "npm:^14.0.3"
-    vite: "npm:^8.4.5"
-    vite-tsconfig-paths: "npm:^6.1.1"
-  peerDependencies:
-    react: ">=19"
-    react-dom: ">=19"
-  languageName: unknown
-  linkType: soft
 
 "@tybys/wasm-util@npm:^0.10.3":
   version: 0.10.5
