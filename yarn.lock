@@ -1089,9 +1089,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@syren-dev-tech/confects-dialogs@workspace:.":
+"@syren-dev-tech/react-dialogs@workspace:.":
   version: 0.0.0-use.local
-  resolution: "@syren-dev-tech/confects-dialogs@workspace:."
+  resolution: "@syren-dev-tech/react-dialogs@workspace:."
   dependencies:
     "@dead-harbour/react-elements": "npm:^1.0.4"
     "@dead-harbour/scss-rigging": "npm:^1.0.10"

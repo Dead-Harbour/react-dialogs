@@ -3,7 +3,7 @@
     "description": "A collection of React / JSX components.",
     "keywords": [],
     "license": "MIT",
-    "name": "@syren-dev-tech/confects-dialogs",
+    "name": "@syren-dev-tech/react-dialogs",
     "packageManager": "yarn@4.19.0",
     "type": "module",
     "version": "1.0.0",
@@ -11,7 +11,7 @@
         "dist"
     ],
     "exports": {
-        "./style.css": "./dist/confects-dialogs.css",
+        "./style.css": "./dist/react-dialogs.css",
         "./dialogs": {
             "types": "./dist/lib/dialogs.d.ts",
             "import": "./dist/dialogs.js",
